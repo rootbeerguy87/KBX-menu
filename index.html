@@ -1,48 +1,22 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-theme="cream-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>카페 한국생두거래소 메뉴판</title>
 <style>
-/*
-  Three looks this page could be:
-  1. A dark roasted espresso-wood wall menu board (#310A05) with crisp white lettering and #FFD700 gold accents.
-  2. A brushed brass cafe counter plaque with engraved dark brown typography.
-  3. A warm linen tasting menu card with ink serif headings.
-  Chosen: #1 (Dark espresso-wood wall menu board) — matches the store's actual 16:9 menu board in songnae-dong (#310A05 ground, #FFFFFF menu items, #FFD700 gold notes & NEW badges) so guests read it at a glance from across the counter.
-*/
+/* 시안 2 (밝은 아이보리): #F8F3EB~#F2EAE0 크림 배경 + #2A0E07 짙은 에스프레소 글씨, 낮 빛 반사 대비용 */
 
-:root {
-  --bg: #310A05;
-  --bg-deep: #240603;
-  --text: #FFFFFF;
-  --muted: rgba(255, 255, 255, 0.72);
-  --gold: #FFD700;
-  --gold-soft: rgba(255, 215, 0, 0.16);
-  --rule: rgba(255, 255, 255, 0.75);
-  --badge-text: #310A05;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
-  background-color: var(--bg);
-  color: var(--text);
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   min-height: 100dvh;
 }
 
 body {
-  padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(120, 38, 16, 0.28) 0%, transparent 65%),
-    radial-gradient(ellipse at 50% 100%, rgba(18, 3, 1, 0.45) 0%, transparent 70%);
+  padding: 18px 18px 24px;
 }
 
 .board {
@@ -65,49 +39,29 @@ body {
 .promo-tag {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: var(--gold);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  gap: 12px;
   justify-self: start;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
 }
 
-.tag-icon {
-  width: 24px;
-  height: 16px;
-  flex-shrink: 0;
-  animation: tagFloat 3.6s ease-in-out infinite;
-}
+.tag-icon { width: 32px; height: 21px; flex-shrink: 0; animation: tagFloat 3.6s ease-in-out infinite; }
+.tag-icon path { fill: currentColor; }
 
 .main-title {
   font-family: 'Do Hyeon', 'Black Han Sans', 'Pretendard', sans-serif;
   font-size: 38px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-weight: 900;
+  letter-spacing: 0.12em;
   text-align: center;
-  color: var(--text);
   line-height: 1;
 }
 
 /* Columns */
-.columns {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-}
-
-.col {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  min-width: 0;
-}
-
-.section {
-  display: flex;
-  flex-direction: column;
-}
+.columns { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.section { display: flex; flex-direction: column; }
 
 .sec-head {
   display: flex;
@@ -118,45 +72,29 @@ body {
   border-bottom: 2px solid var(--rule);
   margin-bottom: 10px;
 }
-
-.sec-title {
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-.sec-sub {
-  font-size: 16px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
-  letter-spacing: 0.01em;
-}
-
+.sec-title { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+.sec-sub { font-size: 16px; font-weight: 600; letter-spacing: 0.01em; }
 .sec-note {
   margin-left: auto;
   font-size: 13px;
-  font-weight: 600;
-  color: var(--gold);
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
 }
 
-.menu-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
+.menu-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
 
 .menu-row {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  line-height: 1.32;
+  line-height: 1.3;
+  padding: 1px 8px 3px;
+  border-bottom: 1px solid var(--row-line);
+  border-radius: 4px;
 }
+.menu-row:nth-child(even) { background: var(--row-zebra); }
 
 .menu-left {
   display: flex;
@@ -164,48 +102,36 @@ body {
   flex-wrap: wrap;
   gap: 6px;
   min-width: 0;
+  flex: 0 1 auto;
 }
 
-.item-name {
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--text);
-  letter-spacing: -0.01em;
+.leader {
+  flex: 1 1 12px;
+  min-width: 12px;
+  margin: 0 10px;
+  border-bottom: 1.5px dotted var(--leader);
+  position: relative;
+  top: -0.16em;
 }
 
-.item-note {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--gold);
-  letter-spacing: -0.01em;
-}
-
-.item-note.white {
-  color: rgba(255, 255, 255, 0.82);
-  font-weight: 500;
-}
+.item-name { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+.item-note { font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
+.item-note.white { font-weight: 500; }
 
 .item-price {
   font-size: 16px;
-  font-weight: 600;
-  color: var(--text);
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
+  letter-spacing: 0.01em;
 }
 
-.new-inline {
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--gold);
-  letter-spacing: 0.03em;
-}
+.new-inline { font-size: 12.5px; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap; }
 
 .new-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--gold);
-  color: var(--badge-text);
   font-size: 10.5px;
   font-weight: 900;
   letter-spacing: 0.04em;
@@ -214,50 +140,34 @@ body {
   line-height: 1.2;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.55);
+  white-space: nowrap;
   animation: newPulse 2.4s ease-in-out infinite;
 }
-
 .new-pill::after {
   content: "";
   position: absolute;
-  top: 0;
-  left: -120%;
-  width: 70%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  top: 0; left: -120%;
+  width: 70%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
   transform: skewX(-20deg);
   animation: shimmer 3.2s ease-in-out infinite;
 }
 
 /* Tea split sub-columns */
-.tea-split {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-}
-
+.tea-split { display: grid; grid-template-columns: 1fr; gap: 18px; }
 .tea-subhead {
   font-size: 14.5px;
   font-weight: 800;
-  color: var(--gold);
   text-align: center;
   margin-bottom: 8px;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
-/* Animations */
 @keyframes newPulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.45);
-  }
-  50% {
-    transform: scale(1.06);
-    box-shadow: 0 0 12px 2px rgba(255, 215, 0, 0.45);
-  }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
 }
-
 @keyframes shimmer {
   0%, 55% { left: -120%; }
   85%, 100% { left: 160%; }
@@ -276,100 +186,110 @@ body {
     align-items: center;
     justify-content: center;
   }
+  .board { width: 100%; gap: clamp(10px, 1.3vh, 16px); }
+  .topbar { grid-template-columns: 1fr auto 1fr; }
+  .promo-tag { font-size: clamp(20px, 1.62vw, 30px); padding: 8px 26px 8px 20px; border-radius: 999px; }
+  .tag-icon { width: clamp(28px, 2.1vw, 38px); height: auto; }
+  .main-title { font-size: clamp(44px, 3.9vw, 64px); grid-column: 2; }
 
-  .board {
-    width: 100%;
-    gap: clamp(10px, 1.4vh, 18px);
-  }
+  .columns { grid-template-columns: 1fr 1.08fr 1.18fr; gap: clamp(20px, 2.4vw, 44px); align-items: start; }
+  .col { gap: clamp(12px, 1.7vh, 22px); }
 
-  .topbar {
-    grid-template-columns: 1fr auto 1fr;
-  }
+  .sec-head { padding-bottom: 7px; margin-bottom: 8px; }
+  .sec-title { font-size: clamp(24px, 2.05vw, 34px); }
+  .sec-sub { font-size: clamp(18px, 1.5vw, 26px); }
+  .sec-note { font-size: clamp(13px, 1.05vw, 17px); }
 
-  .promo-tag {
-    font-size: clamp(18px, 1.75vw, 26px);
-  }
+  .menu-list { gap: clamp(2px, 0.45vh, 6px); }
+  .item-name { font-size: clamp(18px, 1.5vw, 26px); font-weight: 600; }
+  .item-price { font-size: clamp(19px, 1.62vw, 28px); }
+  .item-note { font-size: clamp(13px, 1.05vw, 18px); }
+  .new-inline { font-size: clamp(12px, 0.98vw, 17px); }
+  .new-pill { font-size: clamp(11px, 0.88vw, 15px); padding: 2px 10px; }
 
-  .main-title {
-    font-size: clamp(42px, 4vw, 64px);
-    grid-column: 2;
-  }
-
-  .columns {
-    grid-template-columns: 1fr 1.08fr 1.18fr;
-    gap: clamp(20px, 2.4vw, 44px);
-    align-items: start;
-  }
-
-  .col {
-    gap: clamp(14px, 1.8vh, 24px);
-  }
-
-  .sec-title {
-    font-size: clamp(24px, 2.1vw, 34px);
-  }
-
-  .sec-sub {
-    font-size: clamp(18px, 1.55vw, 26px);
-  }
-
-  .sec-note {
-    font-size: clamp(13px, 1.1vw, 17px);
-  }
-
-  .menu-list {
-    gap: clamp(4px, 0.7vh, 9px);
-  }
-
-  .item-name,
-  .item-price {
-    font-size: clamp(18px, 1.55vw, 26px);
-    font-weight: 600;
-  }
-
-  .item-note {
-    font-size: clamp(13px, 1.1vw, 18px);
-  }
-
-  .new-pill {
-    font-size: clamp(11px, 0.9vw, 15px);
-    padding: 2px 10px;
-  }
-
-  .tea-split {
-    grid-template-columns: 1.32fr 1fr;
-    gap: clamp(10px, 1vw, 18px);
-  }
-
-  .tea-split .menu-left {
-    flex-wrap: nowrap;
-    white-space: nowrap;
-    gap: 4px;
-  }
-
-  .tea-split .item-name,
-  .tea-split .item-price {
-    font-size: clamp(17px, 1.42vw, 24px);
-  }
-
-  .tea-split .item-note {
-    font-size: clamp(12px, 1vw, 16px);
-  }
-
-  .tea-subhead {
-    font-size: clamp(15px, 1.3vw, 21px);
-  }
+  .tea-split { grid-template-columns: 1.32fr 1fr; gap: clamp(10px, 1vw, 18px); }
+  .tea-split .menu-left { flex-wrap: nowrap; white-space: nowrap; gap: 4px; }
+  .tea-split .item-name { font-size: clamp(17px, 1.38vw, 24px); }
+  .tea-split .item-price { font-size: clamp(18px, 1.48vw, 25px); }
+  .tea-split .item-note { font-size: clamp(12px, 0.95vw, 16px); }
+  .tea-split .new-pill { font-size: clamp(10px, 0.78vw, 13px); padding: 2px 8px; }
+  .tea-split .leader { margin: 0 6px; min-width: 8px; }
+  .tea-subhead { font-size: clamp(15px, 1.26vw, 21px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .new-pill, .new-pill::after, .tag-icon {
-    animation: none;
-  }
+  .new-pill, .new-pill::after, .tag-icon { animation: none; }
 }
+
+
+:root {
+  --bg: #F8F3EB;
+  --bg-deep: #F2EAE0;
+  --text: #2A0E07;
+  --head: #4A1C0E;
+  --price: #2A0E07;
+  --gold: #FFD700;
+  --note: #9A4A10;
+  --note-soft: #9A4A10;
+  --rule: #4A1C0E;
+  --leader: rgba(74, 28, 14, 0.30);
+  --row-line: rgba(74, 28, 14, 0.14);
+  --row-zebra: rgba(74, 28, 14, 0.04);
+  --badge-bg: #310A05;
+  --badge-text: #FFD700;
+  --tag-color: #310A05;
+  --tag-hole: #FFD700;
+  --sub-color: #7A4A2E;
+}
+
+html, body { background-color: var(--bg); color: var(--text); }
+body {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.72) 0%, transparent 62%),
+    radial-gradient(ellipse at 50% 100%, rgba(120, 60, 20, 0.10) 0%, transparent 70%),
+    linear-gradient(180deg, #F8F3EB 0%, #F5EFE6 55%, #F2EAE0 100%);
+}
+
+.promo-tag {
+  color: #310A05;
+  font-weight: 900;
+  background: linear-gradient(180deg, #FFE066 0%, #FFD700 100%);
+  border: 2px solid #310A05;
+  box-shadow: 0 3px 12px rgba(49, 10, 5, 0.20);
+}
+.tag-icon { color: var(--tag-color); }
+.tag-icon circle { fill: var(--tag-hole); }
+.main-title { color: #2A0E07; }
+
+.sec-head { border-bottom-color: var(--rule); }
+.sec-title { color: var(--head); font-weight: 800; }
+.sec-sub { color: var(--sub-color); font-weight: 700; }
+.sec-note { color: var(--note); font-weight: 800; }
+
+.item-name { color: var(--text); font-weight: 600; }
+.item-note { color: var(--note); font-weight: 700; }
+.item-note.white { color: var(--note-soft); font-weight: 700; }
+.item-price { color: var(--price); }
+
+.new-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  padding: 1px 9px;
+  border-radius: 999px;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  font-weight: 900;
+}
+.new-pill { background: var(--badge-bg); color: var(--badge-text); box-shadow: 0 0 0 1px rgba(49, 10, 5, 0.35); }
+.tea-subhead { color: var(--head); font-weight: 900; }
+
 </style>
 </head>
 <body>
-  <main class="board">
+<main class="board">
     <header class="topbar">
       <div class="promo-tag">
         <svg class="tag-icon" viewBox="0 0 36 24" fill="none" aria-hidden="true">
@@ -391,17 +311,17 @@ body {
             <span class="sec-note">✓ 디카페인 변경 시 +500 원</span>
           </div>
           <ul class="menu-list">
-            <li class="menu-row"><div class="menu-left"><span class="item-name">에스프레소</span></div><span class="item-price">3.0</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">아메리카노</span></div><span class="item-price">3.8</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">1 리터 아이스 아메리카노</span><span class="item-note">(Ice Only)</span></div><span class="item-price">5.8</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">카페라떼</span><span class="item-note white">( 오트밀 변경 +0.5 )</span></div><span class="item-price">4.8</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">1 리터 카페라떼</span><span class="item-note">(Ice Only)</span></div><span class="item-price">7.8</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">바닐라 빈 라떼</span></div><span class="item-price">5.3</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">제로슈가 바닐라 라떼</span></div><span class="item-price">5.8</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">돌체 연유 라떼</span></div><span class="item-price">5.3</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">카페 모카</span></div><span class="item-price">5.3</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">카라멜 마키아토</span></div><span class="item-price">5.6</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">아포가토</span></div><span class="item-price">4.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">에스프레소</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">3.0</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">아메리카노</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">3.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">1 리터 아이스 아메리카노</span><span class="item-note">(Ice Only)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">카페라떼</span><span class="item-note white">( 오트밀 변경 +0.5 )</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">4.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">1 리터 카페라떼</span><span class="item-note">(Ice Only)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">7.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">바닐라 빈 라떼</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.3</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">제로슈가 바닐라 라떼</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">돌체 연유 라떼</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.3</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">카페 모카</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.3</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">카라멜 마키아토</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.6</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">아포가토</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">4.8</span></li>
           </ul>
         </section>
 
@@ -411,8 +331,8 @@ body {
             <span class="sec-sub">Filter-coffee</span>
           </div>
           <ul class="menu-list">
-            <li class="menu-row"><div class="menu-left"><span class="item-name">핸드 드립 커피</span><span class="item-note">( 원두 메뉴판에서 선택 )</span></div><span class="item-price">5.7</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">더치 원액 500ml</span></div><span class="item-price">8.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">핸드 드립 커피</span><span class="item-note">( 원두 메뉴판에서 선택 )</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.7</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">더치 원액 500ml</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">8.8</span></li>
           </ul>
         </section>
       </div>
@@ -425,17 +345,17 @@ body {
             <span class="sec-sub">Seasonal menu</span>
           </div>
           <ul class="menu-list">
-            <li class="menu-row"><div class="menu-left"><span class="item-name">아인슈페너</span></div><span class="item-price">6.3</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">솔티카라멜 크림라떼</span></div><span class="item-price">6.3</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">피넛스카치 라떼</span><span class="new-inline">NEW</span></div><span class="item-price">5.5</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">땅콩 라떼</span><span class="item-note">(Hot Only, Non-Coffee)</span></div><span class="item-price">5.0</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">수제청 생강차</span><span class="item-note">(Hot Only)</span></div><span class="item-price">5.0</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">레몬 생강차</span><span class="item-note">(Hot Only)</span></div><span class="item-price">5.3</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">슈크림 라떼</span></div><span class="item-price">6.8</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">슈크림 말차 라떼</span></div><span class="item-price">5.8</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">슈크림 딸기 라떼</span></div><span class="item-price">5.8</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">쌍화라떼</span><span class="item-note">( 커피샷 추가 500 원 )</span><span class="new-pill">NEW</span></div><span class="item-price">5.0</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">쌍화차</span><span class="item-note">(Hot Only)</span><span class="new-pill">NEW</span></div><span class="item-price">5.0</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">아인슈페너</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">6.3</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">솔티카라멜 크림라떼</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">6.3</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">피넛스카치 라떼</span><span class="new-inline">NEW</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.5</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">땅콩 라떼</span><span class="item-note">(Hot Only, Non-Coffee)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">수제청 생강차</span><span class="item-note">(Hot Only)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">레몬 생강차</span><span class="item-note">(Hot Only)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.3</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">슈크림 라떼</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">6.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">슈크림 말차 라떼</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">슈크림 딸기 라떼</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">쌍화라떼</span><span class="item-note">( 커피샷 추가 500 원 )</span><span class="new-pill">NEW</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">쌍화차</span><span class="item-note">(Hot Only)</span><span class="new-pill">NEW</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
           </ul>
         </section>
 
@@ -445,11 +365,11 @@ body {
             <span class="sec-sub">Non-coffee latte</span>
           </div>
           <ul class="menu-list">
-            <li class="menu-row"><div class="menu-left"><span class="item-name">유기농 제주 말차 라떼</span><span class="item-note white">(HOT/ICE)</span></div><span class="item-price">4.8</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">군고구마 라떼</span><span class="item-note white">(HOT/ICE)</span></div><span class="item-price">5.3</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">아이리시 초코 라떼</span><span class="item-note white">(ICE)</span></div><span class="item-price">4.8</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">마시멜로 핫초코</span><span class="item-note white">(HOT)</span></div><span class="item-price">4.8</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">딸기 라떼</span><span class="item-note white">(ICE)</span></div><span class="item-price">4.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">유기농 제주 말차 라떼</span><span class="item-note white">(HOT/ICE)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">4.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">군고구마 라떼</span><span class="item-note white">(HOT/ICE)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.3</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">아이리시 초코 라떼</span><span class="item-note white">(ICE)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">4.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">마시멜로 핫초코</span><span class="item-note white">(HOT)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">4.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">딸기 라떼</span><span class="item-note white">(ICE)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">4.8</span></li>
           </ul>
         </section>
       </div>
@@ -462,14 +382,14 @@ body {
             <span class="sec-sub">Beverage</span>
           </div>
           <ul class="menu-list">
-            <li class="menu-row"><div class="menu-left"><span class="item-name">요거트 스무디</span><span class="item-note">( 체리 / 블루베리 / 망고 / 백도 복숭아 )</span></div><span class="item-price">5.5</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">초콜릿 칩 스무디</span></div><span class="item-price">5.5</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">두바이 초코 스무디</span></div><span class="item-price">5.8</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">자몽 에이드</span></div><span class="item-price">5.0</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">딸기 레몬 에이드</span></div><span class="item-price">5.0</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">망고 패션 에이드</span></div><span class="item-price">5.0</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">제로 루트비어 (A&amp;W)</span><span class="item-note">( ※ 주의 한국에 안파는 미국맛 )</span></div><span class="item-price">5.0</span></li>
-            <li class="menu-row"><div class="menu-left"><span class="item-name">플로트 제로 루트비어 (A&amp;W)</span><span class="item-note">( 아이스크림추가 )</span></div><span class="item-price">5.5</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">요거트 스무디</span><span class="item-note">( 체리 / 블루베리 / 망고 / 백도 복숭아 )</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.5</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">초콜릿 칩 스무디</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.5</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">두바이 초코 스무디</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.8</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">자몽 에이드</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">딸기 레몬 에이드</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">망고 패션 에이드</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">제로 루트비어 (A&amp;W)</span><span class="item-note">( ※ 주의 한국에 안파는 미국맛 )</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+            <li class="menu-row"><div class="menu-left"><span class="item-name">플로트 제로 루트비어 (A&amp;W)</span><span class="item-note">( 아이스크림추가 )</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.5</span></li>
           </ul>
         </section>
 
@@ -482,22 +402,22 @@ body {
             <div>
               <div class="tea-subhead">&lt; 밀크티 &amp; 과일티 &gt;</div>
               <ul class="menu-list">
-                <li class="menu-row"><div class="menu-left"><span class="item-name">얼그레이 밀크티</span><span class="item-note white">(HOT/ICE)</span></div><span class="item-price">5.0</span></li>
-                <li class="menu-row"><div class="menu-left"><span class="item-name">자스민 밀크티</span><span class="new-pill">NEW</span></div><span class="item-price">5.0</span></li>
-                <li class="menu-row"><div class="menu-left"><span class="item-name">복숭아 아이스티</span></div><span class="item-price">5.0</span></li>
-                <li class="menu-row"><div class="menu-left"><span class="item-name">꿀 자몽차</span><span class="item-note">(Hot Only)</span></div><span class="item-price">5.0</span></li>
-                <li class="menu-row"><div class="menu-left"><span class="item-name">애플시나몬차</span><span class="item-note">(Hot Only)</span></div><span class="item-price">5.0</span></li>
+                <li class="menu-row"><div class="menu-left"><span class="item-name">얼그레이 밀크티</span><span class="item-note white">(HOT/ICE)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+                <li class="menu-row"><div class="menu-left"><span class="item-name">자스민 밀크티</span><span class="new-pill">NEW</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+                <li class="menu-row"><div class="menu-left"><span class="item-name">복숭아 아이스티</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+                <li class="menu-row"><div class="menu-left"><span class="item-name">꿀 자몽차</span><span class="item-note">(Hot Only)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+                <li class="menu-row"><div class="menu-left"><span class="item-name">애플시나몬차</span><span class="item-note">(Hot Only)</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
               </ul>
             </div>
             <div>
               <div class="tea-subhead">&lt; 유기농 수제 티백 &gt;</div>
               <ul class="menu-list">
-                <li class="menu-row"><div class="menu-left"><span class="item-name">캐모마일</span><span class="item-note white">( 꽃잎 )</span></div><span class="item-price">5.0</span></li>
-                <li class="menu-row"><div class="menu-left"><span class="item-name">히비스커스</span><span class="item-note white">( 꽃잎 )</span></div><span class="item-price">5.0</span></li>
-                <li class="menu-row"><div class="menu-left"><span class="item-name">루이보스</span><span class="item-note white">( 열매 )</span></div><span class="item-price">5.0</span></li>
-                <li class="menu-row"><div class="menu-left"><span class="item-name">얼그레이</span><span class="item-note white">( 잎 )</span></div><span class="item-price">5.3</span></li>
-                <li class="menu-row"><div class="menu-left"><span class="item-name">페퍼민트</span><span class="item-note white">( 잎 )</span></div><span class="item-price">5.0</span></li>
-                <li class="menu-row"><div class="menu-left"><span class="item-name">자스민차</span></div><span class="item-price">5.0</span></li>
+                <li class="menu-row"><div class="menu-left"><span class="item-name">캐모마일</span><span class="item-note white">( 꽃잎 )</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+                <li class="menu-row"><div class="menu-left"><span class="item-name">히비스커스</span><span class="item-note white">( 꽃잎 )</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+                <li class="menu-row"><div class="menu-left"><span class="item-name">루이보스</span><span class="item-note white">( 열매 )</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+                <li class="menu-row"><div class="menu-left"><span class="item-name">얼그레이</span><span class="item-note white">( 잎 )</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.3</span></li>
+                <li class="menu-row"><div class="menu-left"><span class="item-name">페퍼민트</span><span class="item-note white">( 잎 )</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
+                <li class="menu-row"><div class="menu-left"><span class="item-name">자스민차</span></div><span class="leader" aria-hidden="true"></span><span class="item-price">5.0</span></li>
               </ul>
             </div>
           </div>
