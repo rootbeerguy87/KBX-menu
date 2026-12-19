@@ -337,8 +337,23 @@ body {
   }
 
   .tea-split {
-    grid-template-columns: 1.15fr 1fr;
-    gap: clamp(12px, 1.2vw, 22px);
+    grid-template-columns: 1.32fr 1fr;
+    gap: clamp(10px, 1vw, 18px);
+  }
+
+  .tea-split .menu-left {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 4px;
+  }
+
+  .tea-split .item-name,
+  .tea-split .item-price {
+    font-size: clamp(17px, 1.42vw, 24px);
+  }
+
+  .tea-split .item-note {
+    font-size: clamp(12px, 1vw, 16px);
   }
 
   .tea-subhead {
@@ -482,6 +497,7 @@ body {
                 <li class="menu-row"><div class="menu-left"><span class="item-name">루이보스</span><span class="item-note white">( 열매 )</span></div><span class="item-price">5.0</span></li>
                 <li class="menu-row"><div class="menu-left"><span class="item-name">얼그레이</span><span class="item-note white">( 잎 )</span></div><span class="item-price">5.3</span></li>
                 <li class="menu-row"><div class="menu-left"><span class="item-name">페퍼민트</span><span class="item-note white">( 잎 )</span></div><span class="item-price">5.0</span></li>
+                <li class="menu-row"><div class="menu-left"><span class="item-name">자스민차</span></div><span class="item-price">5.0</span></li>
               </ul>
             </div>
           </div>
