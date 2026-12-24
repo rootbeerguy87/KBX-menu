@@ -751,10 +751,81 @@ body {
     }
   });
 
-  // On TV / kiosk browser, reload every 10 minutes so menu updates appear automatically.
-  setInterval(function () {
-    window.location.reload();
-  }, 10 * 60 * 1000);
+  // Refresh only when the served page has actually changed. Checked once an hour.
+  (function () {
+    var CHECK_INTERVAL_MS = 60 * 60 * 1000;
+    var pageUrl = window.location.href.split('#')[0];
+    var baselineHtml = null;
+
+    function captureBaseline() {
+      try {
+        baselineHtml = document.documentElement ? document.documentElement.outerHTML : null;
+      } catch (e) {
+        baselineHtml = null;
+      }
+    }
+
+    function fetchPageText(done) {
+      var bustUrl = pageUrl + (pageUrl.indexOf('?') === -1 ? '?' : '&') + '_kbx=' + Date.now();
+      try {
+        if (typeof fetch === 'function') {
+          fetch(bustUrl, { cache: 'no-store' })
+            .then(function (res) {
+              if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '0'));
+              return res.text();
+            })
+            .then(function (text) { done(null, text); })
+            .catch(function (err) { done(err || new Error('fetch failed')); });
+          return;
+        }
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', bustUrl, true);
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) return;
+          if (xhr.status >= 200 && xhr.status < 300) done(null, xhr.responseText);
+          else done(new Error('XHR ' + xhr.status));
+        };
+        xhr.onerror = function () { done(new Error('XHR error')); };
+        xhr.send();
+      } catch (err) {
+        done(err);
+      }
+    }
+
+    function parsedPageHtml(html) {
+      try {
+        if (typeof DOMParser === 'function') {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          if (doc && doc.documentElement) return doc.documentElement.outerHTML;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function checkForChanges() {
+      fetchPageText(function (err, text) {
+        // Offline or request error: keep showing the current page, try again next hour.
+        if (err || typeof text !== 'string' || text.length === 0) return;
+        var fetchedHtml = parsedPageHtml(text);
+        if (fetchedHtml === null) return;
+        if (baselineHtml === null) {
+          baselineHtml = fetchedHtml; // no baseline yet: remember it instead of reloading blindly
+          return;
+        }
+        if (fetchedHtml !== baselineHtml) {
+          window.location.reload();
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', captureBaseline);
+    } else {
+      captureBaseline();
+    }
+
+    setInterval(checkForChanges, CHECK_INTERVAL_MS);
+  })();
 </script>
 </body>
 </html>
